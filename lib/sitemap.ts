@@ -9,6 +9,8 @@ export const SITE_URL = 'https://www.halliardmedia.com'
 export const SITEMAP_PATHS = [
   '/',
   '/planning',
+  '/media-planning',
+  '/media-planning-software',
   '/audit',
   '/agencies',
   '/compare/mai',
