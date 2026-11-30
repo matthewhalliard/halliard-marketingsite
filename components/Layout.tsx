@@ -46,22 +46,11 @@ export default function Layout({ title = "Halliard | Ultrafast Media Planning To
         {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'AW-672346912');`}
       </Script>
 
-      {/* Intercom widget */}
-      <Script id="intercom-init" strategy="lazyOnload">
-        {`window.intercomSettings={api_base:"https://api-iam.intercom.io",app_id:"wn7lt9pz"};(function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/wn7lt9pz';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();`}
-      </Script>
-
-      {/* Apollo.io tracker */}
-      <Script id="apollo-tracker" strategy="lazyOnload">
-        {`(function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement('script');o.src='https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache='+n;o.async=true;o.defer=true;o.onload=function(){window.trackingFunctions&&window.trackingFunctions.onLoad({appId:'6633937fe44c720438f9de6f'})};document.head.appendChild(o);})();`}
-      </Script>
-
-      {/* Clearbit tag */}
-      <Script
-        src="https://tag.clearbitscripts.com/v1/pk_b621e607f5fe8c8cea98c5299b50b224/tags.js"
-        strategy="lazyOnload"
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
+      {/* Intercom, Apollo and Clearbit tags were removed on Nov 30, 2026: each
+          failed on every page view (Intercom 403, Apollo's pixel 400, Clearbit
+          404) while adding about 220 KB of script, and the slower pages cost
+          the Google ads' landing-page rating. Support chat is PostHog's widget
+          (_document.tsx). */}
 
       {!hideNavbar && <SiteHeader />}
       <main className={fullWidth ? "w-full" : "mx-auto max-w-7xl px-4"}>{children}</main>
