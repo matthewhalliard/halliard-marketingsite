@@ -44,7 +44,7 @@ export default function AuditPage() {
                   <ShieldCheck className="h-4 w-4" aria-hidden /> Free · read-only
                 </p>
                 <h1 className="font-display text-5xl font-medium tracking-tight text-slate-900 sm:text-6xl">
-                  See what your Google Ads <Accent>wasted.</Accent>
+                  Free Google Ads audit: see what your ads <Accent>wasted.</Accent>
                 </h1>
                 <p className="mx-auto mt-6 max-w-xl text-lg tracking-tight text-slate-700 lg:mx-0">
                   Connect read-only. In a couple of minutes you&rsquo;ll see the last 90 days: the searches that spent and never

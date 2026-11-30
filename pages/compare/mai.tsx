@@ -12,7 +12,7 @@ const DATA: Comparison = {
     'MAI gives you an AI agent to run your Google and Meta ads yourself. Halliard plans, buys and measures them for you at a flat monthly fee. See which fits.',
   heading: (
     <>
-      A tool you run, or a team that <Accent>runs it.</Accent>
+      The MAI alternative that runs <Accent>your ads for you.</Accent>
     </>
   ),
   intro:
