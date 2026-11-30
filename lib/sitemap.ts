@@ -11,6 +11,7 @@ export const SITEMAP_PATHS = [
   '/planning',
   '/media-planning',
   '/media-planning-software',
+  '/media-planning-tool',
   '/audit',
   '/agencies',
   '/compare/mai',

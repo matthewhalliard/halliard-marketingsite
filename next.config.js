@@ -49,7 +49,6 @@ module.exports = {
       { source: '/plans/:slug*', destination: '/sample', permanent: true },
       { source: '/plans', destination: '/sample', permanent: true },
       { source: '/action-plan', destination: '/plan', permanent: true },
-      { source: '/media-planning-tool', destination: '/planning', permanent: true },
       { source: '/try', destination: '/trytoday', permanent: true },
       { source: '/buy', destination: '/buying-desk', permanent: true },
       { source: '/app/:path*', destination: '/plan', permanent: true },
