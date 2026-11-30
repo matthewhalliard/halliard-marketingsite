@@ -484,26 +484,6 @@ function StickyMobileCta() {
 }
 
 function DemoPage() {
-  useEffect(() => {
-    // Hide Intercom chat bubble: the booking calendar is the one conversation this page wants.
-    try {
-      const w = window as any
-      if (w.Intercom) w.Intercom('update', { hide_default_launcher: true })
-      // CSS belt-and-suspenders in case Intercom loads after this fires
-      const style = document.createElement('style')
-      style.id = 'demo-lp-hide-intercom'
-      style.innerHTML =
-        '.intercom-lightweight-app,.intercom-launcher,.intercom-launcher-frame,#intercom-container{display:none !important;visibility:hidden !important;}'
-      document.head.appendChild(style)
-      return () => {
-        const el = document.getElementById('demo-lp-hide-intercom')
-        if (el) el.remove()
-      }
-    } catch {
-      /* never block */
-    }
-  }, [])
-
   return (
     <>
       <Head>
