@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, type LucideIcon } from 'lucide-react'
 import { Container } from '../mmm/Container'
 import { Button } from '../mmm/Button'
+import { trackUet } from '../../lib/microsoft-uet'
 
 /**
  * The building blocks the paid-search landing pages share (/plan,
@@ -98,7 +99,7 @@ export function useLandingAttribution(
     const params = new URLSearchParams(window.location.search)
     let found: Record<string, string> = {}
     for (const [k, v] of params.entries()) {
-      if (k.startsWith('utm_') || k === 'gclid' || k === 'fbclid') found[k] = v
+      if (k.startsWith('utm_') || k === 'gclid' || k === 'fbclid' || k === 'msclkid') found[k] = v
     }
     // Keep the landing visit's parameters for the session, so a visitor who
     // moves on to a subpage (how it works, pricing) still signs up with them.
@@ -124,6 +125,7 @@ export function useLandingAttribution(
           first_utm_content: found.utm_content,
           first_utm_term: found.utm_term,
           first_gclid: found.gclid,
+          first_msclkid: found.msclkid,
           first_landing_page: page,
         })
         ph.people?.set?.({
@@ -140,6 +142,7 @@ export function useLandingAttribution(
 
   const track = (location: string) => {
     for (const ph of posthogs()) ph.capture?.(`${event}_signup_cta_clicked`, { ...utmRef.current, location })
+    trackUet('signup_cta_click', { event_label: event, event_category: location })
   }
   // Any other event the page names, with the visit's UTMs and click IDs on it.
   const capture = (name: string, props: Record<string, unknown> = {}) => {
