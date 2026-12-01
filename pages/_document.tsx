@@ -1,5 +1,6 @@
 import { Html, Head, Main, NextScript } from "next/document";
 import { HALLIARD3_KEY } from "../lib/halliard3-posthog";
+import { UET_TAG_ID } from "../lib/microsoft-uet";
 
 export default function Document() {
   return (
@@ -63,6 +64,25 @@ export default function Document() {
               var t=d.createElement('script');t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';d.head.appendChild(t);
               n('init','1357860072487371');n('track','PageView');
               for(var i=0;i<q.length;i++)n.apply(null,q[i]);q.length=0;
+            }).catch(off)})(window,document);`,
+          }}
+        />
+        {/* Microsoft Ads UET tag, so Bing ads can see visits and sign-up
+            clicks. Same consent rules as the Meta Pixel: nothing loads for
+            Global Privacy Control browsers or when /api/ad-consent says no.
+            Events pushed before that (lib/microsoft-uet.ts) wait in the queue
+            and bat.js replays them; if refused they are discarded. Auto SPA
+            tracking counts Next.js page changes as page views. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d){w.uetq=w.uetq||[];
+            function off(){w.uetq={push:function(){}}}
+            if(navigator.globalPrivacyControl)return off();
+            fetch('/api/ad-consent',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():{allowed:false}}).then(function(res){
+              if(!res||!res.allowed)return off();
+              var n=d.createElement('script');n.async=1;n.src='https://bat.bing.com/bat.js';
+              n.onload=function(){var o={ti:'${UET_TAG_ID}',enableAutoSpaTracking:true};o.q=w.uetq;w.uetq=new UET(o);w.uetq.push('pageLoad')};
+              d.head.appendChild(n);
             }).catch(off)})(window,document);`,
           }}
         />
