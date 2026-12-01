@@ -13,6 +13,8 @@ export const SITEMAP_PATHS = [
   '/media-planning-software',
   '/media-planning-tool',
   '/audit',
+  '/google-ads-management-pricing',
+  '/facebook-ads-for-small-business',
   '/agencies',
   '/compare/mai',
   '/how-it-works',
