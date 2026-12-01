@@ -103,6 +103,16 @@ export default function Document() {
             oaiq("init", { pixelId: "SCqj8ir7TFB7kcFyvjPFiD" });`,
           }}
         />
+        {/* Instantly website visitors (Settings > Website Visitors, domain
+            halliardmedia.com): identifies the companies and people who
+            visit so they can be followed up in Instantly. Pixel id is public. */}
+        <script
+          id="vtag-ai-js"
+          async
+          src="https://r2.leadsy.ai/tag.js"
+          data-pid="1DzC8wdaNNRST2odH"
+          data-version="062024"
+        />
         {/* Snitcher */}
         <script
           dangerouslySetInnerHTML={{
