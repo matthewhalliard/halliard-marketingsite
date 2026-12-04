@@ -15,6 +15,7 @@ export const SITEMAP_PATHS = [
   '/audit',
   '/google-ads-management-pricing',
   '/facebook-ads-for-small-business',
+  '/streaming-tv-advertising',
   '/agencies',
   '/compare/mai',
   '/how-it-works',
