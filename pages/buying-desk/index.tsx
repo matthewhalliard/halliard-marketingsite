@@ -53,8 +53,9 @@ const PLAYBOOK = [
 // #get-plan sends it to Formspark through /api/lead, and the account comes
 // later, when they approve a plan. The hero matches the ad by utm_content or
 // utm_term: the "freelance media buyer", "outsourced media buying" and "AI
-// media buying" search ad groups get their own; everything else, Meta
-// included, gets the default.
+// media buying" search ad groups get their own, as does the "Programmatic
+// buying" campaign (by utm_campaign); everything else, Meta included, gets
+// the default.
 const HERO = {
   default: {
     eyebrow: 'For agencies short on buyers',
@@ -76,10 +77,18 @@ const HERO = {
     title: 'An agent that buys.',
     accent: 'You approve.',
   },
+  programmatic: {
+    eyebrow: 'Programmatic media buying',
+    title: 'Programmatic, bought for you',
+    accent: 'through our own seat.',
+  },
 }
 type HeroKey = keyof typeof HERO
 
 function heroFor(params: Record<string, string>): HeroKey {
+  // The "Programmatic buying" search campaign: people looking for a
+  // programmatic or media-buying company, brands and agencies alike.
+  if (params.utm_campaign === 'programmatic') return 'programmatic'
   const hint = `${params.utm_content || ''} ${params.utm_term || ''}`.toLowerCase()
   if (/freelanc|cheaper/.test(hint)) return 'freelance'
   if (/outsourc|white.?label|for.?agencies/.test(hint)) return 'outsourced'

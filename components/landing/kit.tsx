@@ -43,7 +43,7 @@ const TRACK_KEY = 'halliard_track'
  */
 export type Track = 'brand' | 'planning' | 'agency' | 'inhouse'
 
-const BRAND_PAGES = ['/', '/audit', '/compare/mai']
+const BRAND_PAGES = ['/', '/audit', '/compare/mai', '/streaming-tv-advertising']
 const SHARED_PAGES = ['/pricing', '/demo', '/media-planning-templates', '/support']
 const SHARED_PREFIXES = ['/guide/', '/docs/']
 
