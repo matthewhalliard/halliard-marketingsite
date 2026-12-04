@@ -83,6 +83,32 @@ const FAQ: { q: string; a: string }[] = [
   },
 ]
 
+// The eyebrow names what the visitor searched for, matched from the ad's
+// utm_term: one of the streaming apps, or local cable (Spectrum Reach,
+// Effectv). The app names stay out of the ads themselves; here they only
+// echo the search, and the FAQ says which apps a plan includes depends on
+// the audience and budget.
+const APPS: [RegExp, string][] = [
+  [/hulu/, 'Hulu'],
+  [/netflix/, 'Netflix'],
+  [/peacock/, 'Peacock'],
+  [/youtube/, 'YouTube TV'],
+  [/prime|amazon/, 'Prime Video'],
+  [/tubi/, 'Tubi'],
+  [/pluto/, 'Pluto TV'],
+  [/paramount/, 'Paramount+'],
+  [/roku/, 'Roku'],
+]
+
+function eyebrowFor(params: Record<string, string>): string {
+  const term = (params.utm_term || '').toLowerCase()
+  if (/spectrum|effectv|comcast|cable/.test(term)) return 'Local TV, on streaming'
+  if (/cost|price|how much/.test(term)) return 'What streaming TV costs'
+  const app = APPS.find(([re]) => re.test(term))
+  if (app) return `Advertising on ${app[1]}?`
+  return 'Streaming TV advertising'
+}
+
 function TestPlanCard() {
   return (
     <div className="flex flex-col gap-2 text-left">
@@ -128,7 +154,7 @@ export default function StreamingTvAdvertisingPage() {
               <div className="text-center lg:text-left">
                 <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-tint px-4 py-1.5 text-sm font-medium text-primary">
                   <Tv className="h-4 w-4" aria-hidden />
-                  Streaming TV advertising
+                  {eyebrowFor(utms)}
                 </p>
                 <h1 className="font-display text-5xl font-medium tracking-tight text-slate-900 sm:text-6xl lg:text-5xl xl:text-6xl">
                   Your first TV ad, <Accent>measured in sales.</Accent>
