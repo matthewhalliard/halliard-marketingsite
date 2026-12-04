@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, CalendarCheck, CheckCircle2, Loader2 } from 'lucide-react'
 import { trackPixel } from '../../lib/meta-pixel'
+import { trackUet } from '../../lib/microsoft-uet'
 import { BOOKING_URL } from '../buying/PlanRequestForm'
 
 const CONTACT_EMAIL = 'matthew@halliardmedia.com'
@@ -81,6 +82,7 @@ export function TvPlanForm({
       capture('first_tv_plan_requested', { spend })
       trackPixel('Lead', { content_name: 'first_tv_plan' })
       trackGoogleAdsLead()
+      trackUet('submit_lead_form', { event_category: 'first_tv', event_label: 'tv_plan', revenue_value: 100, currency: 'USD' })
       setSent(email)
     } catch (err) {
       console.error('First TV plan request failed', err)

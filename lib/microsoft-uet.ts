@@ -11,7 +11,11 @@ declare global {
   }
 }
 
-/** A UET custom event, e.g. a click on a sign-up button. Never throws. */
+/**
+ * A UET custom event, e.g. a click on a sign-up button. Never throws.
+ * Lead forms send `submit_lead_form` (event_category says which form); a
+ * Microsoft Ads conversion goal on that action counts them.
+ */
 export function trackUet(action: string, params: Record<string, unknown> = {}): void {
   if (typeof window === 'undefined') return
   try {
