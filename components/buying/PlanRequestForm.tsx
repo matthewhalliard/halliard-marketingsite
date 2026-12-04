@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, CalendarCheck, CheckCircle2, Loader2 } from 'lucide-react'
 import { trackPixel } from '../../lib/meta-pixel'
+import { trackUet } from '../../lib/microsoft-uet'
 
 /** The Google Calendar booking page /schedule-demo embeds. */
 export const BOOKING_URL =
@@ -116,6 +117,7 @@ export function PlanRequestForm({
       capture('buying_desk_plan_requested', { budget, hero })
       trackPixel('Lead', { content_name: 'buying_desk_free_plan' })
       trackGoogleAdsLead(newTransactionId())
+      trackUet('submit_lead_form', { event_category: 'buying_desk', event_label: 'free_plan', revenue_value: 100, currency: 'USD' })
       setStage('sent')
     } catch (err) {
       console.error('Plan request (brief) failed', err)
