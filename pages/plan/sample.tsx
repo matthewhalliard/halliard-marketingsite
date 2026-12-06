@@ -304,7 +304,12 @@ export function SampleLanding({ path }: { path: '/sample' | '/plan/sample' }) {
                 </span>
                 <h3 className="mt-4 font-display text-lg text-slate-900">Buy it the way you do today</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Take the plan to your own buyers and platforms. Planning is free to start.
+                  Take the plan to your own buyers and platforms. Planning is free to start. Or lay it out yourself
+                  with the{' '}
+                  <Link href="/media-planning-templates" className="font-semibold text-primary hover:underline">
+                    free media plan template
+                  </Link>
+                  .
                 </p>
               </Card>
               <Card>
