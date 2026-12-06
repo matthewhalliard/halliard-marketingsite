@@ -136,6 +136,10 @@ export default function MediaPlanningGuide() {
                 <Link href="/how-it-works" className="font-medium text-primary hover:underline">
                   see how Halliard drafts one from a brief
                 </Link>
+                . To plan in a spreadsheet,{' '}
+                <Link href="/media-planning-templates" className="font-medium text-primary hover:underline">
+                  download the free media plan template
+                </Link>
                 .
               </p>
             </div>
@@ -177,6 +181,13 @@ export default function MediaPlanningGuide() {
                     <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden />
                   </Link>
                 </div>
+                <p className="mt-4 text-sm text-slate-600">
+                  Prefer a spreadsheet? The{' '}
+                  <Link href="/media-planning-templates" className="font-medium text-primary hover:underline">
+                    free media plan template
+                  </Link>{' '}
+                  has plan, budget and flowchart tabs, in Excel or Google Sheets.
+                </p>
               </article>
             </div>
           </Container>
