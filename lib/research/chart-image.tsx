@@ -95,11 +95,11 @@ function ChartCard({ report, chart }: { report: ResearchReport; chart: ResearchC
         {chart.kind === 'bar' ? <Bars chart={chart} /> : <Columns chart={chart} />}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 20, paddingTop: 16, borderTop: '1px solid #E2E8F0' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 780 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, paddingRight: 32 }}>
           <div style={{ display: 'flex', fontSize: 18, fontWeight: 600, color: BODY }}>Source: {sourceLine(report)}</div>
           <div style={{ display: 'flex', fontSize: 15, color: QUIET, marginTop: 4 }}>{chart.base}</div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', flexShrink: 0 }}>
           <div style={{ display: 'flex', fontSize: 24, fontWeight: 700, color: PRIMARY }}>Halliard</div>
           <div style={{ display: 'flex', fontSize: 15, color: QUIET }}>halliardmedia.com{reportPath(report)}</div>
         </div>
