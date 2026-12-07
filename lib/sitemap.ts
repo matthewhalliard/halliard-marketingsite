@@ -4,6 +4,8 @@
 // Left out on purpose: /plan and the pages under it (copies kept for ads, whose
 // canonical is the unprefixed address), and /demo, /trytoday and /admin, which
 // ask not to be indexed.
+import { REPORTS, RESEARCH_PATH, reportPath } from './research/reports'
+
 export const SITE_URL = 'https://www.halliardmedia.com'
 
 export const SITEMAP_PATHS = [
@@ -42,6 +44,10 @@ export const SITEMAP_PATHS = [
   '/best/media-buying-platforms-for-small-agencies',
   '/best/streaming-tv-advertising-platforms-for-small-business',
   '/manifesto/the-independents-agent',
+  '/resources',
+  `${RESEARCH_PATH}/methodology`,
+  // The research index asks not to be indexed until the first report is out.
+  ...(REPORTS.length ? [RESEARCH_PATH, ...REPORTS.map(reportPath)] : []),
   '/docs/chatgpt-claude',
   '/support',
   '/privacy',

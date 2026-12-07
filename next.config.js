@@ -4,6 +4,13 @@ module.exports = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  async rewrites() {
+    return [
+      // A research chart's shareable image, on its report's own path
+      // (/resources/research/<report>/<chart>.png). Drawn by pages/api/research-chart.ts.
+      { source: '/resources/research/:slug/:chart.png', destination: '/api/research-chart?slug=:slug&chart=:chart' },
+    ]
+  },
   async redirects() {
     return [
       // The home became the brand page in November 2026. Meta's planning ad
