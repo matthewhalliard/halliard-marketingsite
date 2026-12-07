@@ -43,6 +43,8 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: 'Resources',
     links: [
+      { href: '/resources', label: 'All resources' },
+      { href: '/resources/research/methodology', label: 'Halliard Panel method' },
       { href: '/guide/media-planning-guide', label: 'Media planning guide' },
       { href: '/media-planning-templates', label: 'Media plan templates' },
       { href: '/best/media-planning-software-for-independent-agencies', label: 'Best media planning software' },
