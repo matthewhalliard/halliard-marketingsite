@@ -54,7 +54,7 @@ export default function BrandStudiesPage() {
           name="description"
           content="A brand lift study your clients can afford: awareness, consideration and preference measured in 3–4 weeks, from $5,500, where custom studies often cost $10–35K."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/brand-studies" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/brand-studies" />
         <meta property="og:title" content="Brand Lift Study for Agencies, From $5,500 | Halliard" />
         <meta property="og:description" content="Custom brand lift studies often cost $10–35K. Halliard measures the same things from $5,500, in 3–4 weeks." />
         <meta property="og:type" content="website" />

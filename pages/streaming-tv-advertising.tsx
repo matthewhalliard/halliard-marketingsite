@@ -138,7 +138,7 @@ export default function StreamingTvAdvertisingPage() {
           name="description"
           content={`Run your first streaming TV ads without an agency. A free costed plan, tests from ${MIN_TEST}, every buy approved by you, and results measured against your sales.`}
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/streaming-tv-advertising" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/streaming-tv-advertising" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/streaming-tv-advertising" />
         <meta property="og:title" content="Streaming TV Advertising for Brands: Your First TV Test | Halliard" />

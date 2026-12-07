@@ -29,7 +29,7 @@ export default function AuditPage() {
           name="description"
           content="Connect Google Ads read-only and see, in a couple of minutes, the searches that spent and never converted, campaigns with no results and what each result cost. Free."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/audit" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/audit" />
         <meta property="og:url" content="https://www.halliardmedia.com/audit" />
         <meta property="og:title" content="Free Google Ads audit | Halliard" />
       </Head>

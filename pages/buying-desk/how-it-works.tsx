@@ -132,7 +132,7 @@ export default function BuyingDeskHowItWorksPage() {
     <>
       <Head>
         <title>How the Buying Desk Works: It Buys, You Approve | Halliard</title>
-        <link rel="canonical" href="https://www.halliardmedia.com/buying-desk/how-it-works" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/buying-desk/how-it-works" />
         <meta
           name="description"
           content="Halliard buys and paces your campaigns, and stops at three points for your approval: the plan, the launch, and any bigger change. Everything else is logged."

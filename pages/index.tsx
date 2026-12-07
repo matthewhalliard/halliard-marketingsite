@@ -105,12 +105,12 @@ export default function BrandHome() {
   return (
     <>
       <Head>
-        <title>Your Advertising, Handled: Google and Meta Ads Run for You | Halliard</title>
+        <title>Halliard | Your Advertising, Handled: Google and Meta Ads Run for You</title>
         <meta
           name="description"
           content="Halliard plans, buys and measures your Google and Meta ads for a flat monthly fee. You approve the plan, every change has a receipt. Start with a free Google Ads audit."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/" />
         <meta property="og:title" content="Your advertising, handled | Halliard" />

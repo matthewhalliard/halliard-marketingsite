@@ -181,7 +181,7 @@ export function PlanLanding({ path }: { path: '/planning' | '/plan' }) {
           name="description"
           content="Plan TV, radio, streaming and social in one table, with reach and frequency modelled as you edit. Flight it week by week and export to Excel. Free to start."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/planning" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/planning" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/planning" />
         <meta property="og:title" content="Media Planning Tool and Software, Free to Start | Halliard" />

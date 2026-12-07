@@ -58,7 +58,7 @@ export function SampleLanding({ path }: { path: '/sample' | '/plan/sample' }) {
     <>
       <Head>
         <title>Media Plan Example: A Full Plan From One Brief | Halliard</title>
-        <link rel="canonical" href="https://www.halliardmedia.com/sample" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/sample" />
         <meta
           name="description"
           content="A media plan example you can read end to end: the brief, the audience down to the ZIP, two strategies and the plan with reach and frequency modelled."

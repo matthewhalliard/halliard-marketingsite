@@ -117,7 +117,7 @@ export default function MediaPlanningPage() {
           name="description"
           content="Media planning without the spreadsheets. Paste a brief and Halliard drafts the audiences, channels, budget and flighting, with reach and frequency modelled for every line. Free to start."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/media-planning" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/media-planning" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/media-planning" />
         <meta property="og:title" content="Media Planning: From Brief to Media Plan in Minutes | Halliard" />

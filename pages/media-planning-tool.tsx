@@ -65,7 +65,7 @@ export default function MediaPlanningToolPage() {
           name="description"
           content="A media planning tool that drafts the plan from your brief, models reach and frequency as you edit, flights it week by week and exports to Excel. Free to start."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/media-planning-tool" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/media-planning-tool" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/media-planning-tool" />
         <meta property="og:title" content="Media Planning Tool: Free to Start, Plan From One Brief | Halliard" />

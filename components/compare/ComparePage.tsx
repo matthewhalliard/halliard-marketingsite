@@ -51,7 +51,7 @@ export function ComparePage({ data }: { data: Comparison }) {
       <Head>
         <title>{data.title}</title>
         <meta name="description" content={data.description} />
-        <link rel="canonical" href={url} />
+        <link key="canonical" rel="canonical" href={url} />
         <meta property="og:title" content={data.title} />
         <meta property="og:description" content={data.description} />
         <meta property="og:type" content="website" />
