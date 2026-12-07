@@ -1,50 +1,13 @@
-import Head from 'next/head'
 import React from 'react'
-import { ArrowRight, ListChecks } from 'lucide-react'
-import { Container } from '../../components/mmm/Container'
-import { Button } from '../../components/mmm/Button'
-import { PixelViewContent } from '@/components/PixelViewContent'
-import { Accent, ClosingCta, HeroBackdrop, LandingHeader, SOFT_BAND, SectionHeading, useLandingAttribution } from '../../components/landing/kit'
-import { Faq } from '../../components/measurement/kit'
+import { Accent } from '../../components/landing/kit'
+import { RoundupPage, type RoundupTool } from '../../components/best/RoundupPage'
 
-/**
- * A "best X for Y" roundup. Same rule as the compare pages: everything said
- * about another product comes from that company's own site, listed under the
- * tool with the date it was read, and where its site says nothing the page
- * says so. We make one of these tools, and the page says that up front.
- */
-
-const PATH = '/best/media-planning-software-for-independent-agencies'
-const URL = `https://www.halliardmedia.com${PATH}`
-const TITLE = 'Best Media Planning Software for Independent Agencies (2026)'
-const DESCRIPTION =
-  'Six media planning tools compared for independent agencies: what each does, who it is built for, what it costs, and where it falls short. Sourced from each vendor.'
-
-interface Tool {
-  id: string
-  name: string
-  bestFor: string
-  /** Quick-picks columns. A few words each. */
-  starts: string
-  reach: string
-  buys: string
-  summary: string
-  strengths: string[]
-  watchOut: string[]
-  compare?: string
-  sources: { label: string; href: string }[]
-  checked: string
-  ours?: boolean
-}
-
-const TOOLS: Tool[] = [
+const TOOLS: RoundupTool[] = [
   {
     id: 'halliard',
     name: 'Halliard',
     bestFor: 'Drafting the plan from a brief, with reach modelled',
-    starts: 'Free',
-    reach: 'Yes, whole plan',
-    buys: 'Optional, Meta and PubMatic',
+    cells: ['Free', 'Yes, whole plan', 'Optional, Meta and PubMatic'],
     summary:
       'We make Halliard, so read this entry with that in mind. You paste a brief or RFP and Halliard drafts the plan: audiences sized to the ZIP, each budget checked against its job, and reach and frequency modelled for every strategy. You can buy the plan yourself, or hand it to Halliard to buy.',
     strengths: [
@@ -65,9 +28,7 @@ const TOOLS: Tool[] = [
     id: 'bionic',
     name: 'Bionic',
     bestFor: 'Running the paperwork from RFP to bill',
-    starts: '$199 a user a month',
-    reach: 'KPI forecasting',
-    buys: 'No, you place buys',
+    cells: ['$199 a user a month', 'KPI forecasting', 'No, you place buys'],
     summary:
       'Bionic runs the operations of a media buy: RFPs, insertion orders, ad server trafficking, pacing and vendor bill reconciliation, with flowcharts and client dashboards. It covers digital, TV, radio, print and outdoor.',
     strengths: [
@@ -90,10 +51,9 @@ const TOOLS: Tool[] = [
   {
     id: 'camphouse',
     name: 'Camphouse (formerly Mediatool)',
+    shortName: 'Camphouse',
     bestFor: 'One home for plans and budgets on big media teams',
-    starts: 'Contact sales',
-    reach: 'Forecasting on Enterprise',
-    buys: 'Pushes plans to your ad accounts',
+    cells: ['Contact sales', 'Forecasting on Enterprise', 'Pushes plans to your ad accounts'],
     summary:
       'Camphouse, which used to be Mediatool, gives a media team one place for plans, approvals and budgets, sets planned spend against actual spend, and pushes approved plans to Google Ads, Meta, LinkedIn, TikTok and Amazon Ads.',
     strengths: [
@@ -117,9 +77,7 @@ const TOOLS: Tool[] = [
     id: 'guideline-mediatools',
     name: 'Guideline MediaTools',
     bestFor: 'Approvals and spend control across markets',
-    starts: 'Not published',
-    reach: 'Not stated',
-    buys: 'Authorizes spend only',
+    cells: ['Not published', 'Not stated', 'Authorizes spend only'],
     summary:
       'Guideline MediaTools takes a plan from brief through approval, authority to spend, actuals and reporting. Guideline says it is for planning and operations teams at agencies, holding companies and brands, across markets and agencies.',
     strengths: [
@@ -143,9 +101,7 @@ const TOOLS: Tool[] = [
     id: 'basis',
     name: 'Basis',
     bestFor: 'Planning and buying programmatic, search and social in one place',
-    starts: 'Not published',
-    reach: 'Not stated',
-    buys: 'Yes, its own DSP and platform APIs',
+    cells: ['Not published', 'Not stated', 'Yes, its own DSP and platform APIs'],
     summary:
       'Basis combines planning with buying: its Compass assistant turns briefs into campaign strategies, and buys run through the Basis DSP and direct integrations with search, social and site-direct platforms. It also automates billing and pushes actuals into finance systems.',
     strengths: [
@@ -165,9 +121,7 @@ const TOOLS: Tool[] = [
     id: 'mediaocean',
     name: 'Mediaocean Prisma',
     bestFor: 'Buying and finance at holding-company scale',
-    starts: 'Not published',
-    reach: 'TV forecasting',
-    buys: 'Yes, orders through its workflows',
+    cells: ['Not published', 'TV forecasting', 'Yes, orders through its workflows'],
     summary:
       'Mediaocean Prisma automates media buying and finance: proposals and negotiation with sellers, orders, trafficking, planned against actual spend, and reporting, across broadcast, cable, radio, print, digital and programmatic.',
     strengths: [
@@ -232,189 +186,30 @@ const FAQ = [
 ]
 
 export default function BestMediaPlanningSoftwarePage() {
-  const { href, track } = useLandingAttribution(PATH)
-  const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'ItemList',
-        name: TITLE,
-        itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name })),
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-      },
-    ],
-  }
-
   return (
-    <>
-      <Head>
-        <title>{TITLE}</title>
-        <meta name="description" content={DESCRIPTION} />
-        <link key="canonical" rel="canonical" href={URL} />
-        <meta property="og:title" content={TITLE} />
-        <meta property="og:description" content={DESCRIPTION} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={URL} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      </Head>
-      <LandingHeader href={href} cta="Start planning free" onClick={() => track('header')} />
-      <main>
-        <PixelViewContent name="best-media-planning-software-agencies" category="roundup" />
-
-        <section className="relative">
-          <HeroBackdrop />
-          <Container className="relative max-w-6xl pt-32 pb-14 lg:pt-40">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-tint px-4 py-1.5 text-sm font-medium text-primary">
-                <ListChecks className="h-4 w-4" aria-hidden />
-                Updated December 2026
-              </p>
-              <h1 className="font-display text-4xl font-medium tracking-tight text-slate-900 sm:text-6xl">
-                The best media planning software for <Accent>independent agencies.</Accent>
-              </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-slate-700">
-                Six tools, what each one is built for, what it costs and where it falls short. We make one of them,
-                Halliard. Everything said about the others comes from their own sites, linked under each entry.
-              </p>
-            </div>
-          </Container>
-        </section>
-
-        <section className="pb-20 sm:pb-28">
-          <Container className="max-w-6xl">
-            <SectionHeading eyebrow="Quick picks" title="All six at a glance" />
-            <div className="mt-12 overflow-x-auto rounded-2xl border border-tint bg-white">
-              <table className="w-full min-w-[720px] text-left text-sm sm:text-base">
-                <thead>
-                  <tr className="border-b border-tint text-xs uppercase tracking-wider text-slate-500">
-                    <th scope="col" className="px-4 py-3 font-semibold">Tool</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Best for</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Starts at</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Reach and frequency</th>
-                    <th scope="col" className="px-4 py-3 font-semibold">Buys media</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {TOOLS.map(t => (
-                    <tr key={t.id}>
-                      <th scope="row" className="px-4 py-3 align-top font-medium">
-                        <a href={`#${t.id}`} className={t.ours ? 'text-primary hover:underline' : 'text-slate-900 hover:underline'}>
-                          {t.name}
-                        </a>
-                      </th>
-                      <td className="px-4 py-3 align-top text-slate-700">{t.bestFor}</td>
-                      <td className="px-4 py-3 align-top text-slate-700">{t.starts}</td>
-                      <td className="px-4 py-3 align-top text-slate-700">{t.reach}</td>
-                      <td className="px-4 py-3 align-top text-slate-700">{t.buys}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Container>
-        </section>
-
-        <section className="py-20 sm:py-28" style={SOFT_BAND}>
-          <Container className="max-w-4xl">
-            <SectionHeading eyebrow="The tools" title="Each one, in detail" />
-            <div className="mt-12 space-y-8">
-              {TOOLS.map((t, i) => (
-                <article
-                  key={t.id}
-                  id={t.id}
-                  className={`scroll-mt-28 rounded-2xl border bg-white p-6 sm:p-8 ${t.ours ? 'border-primary/40 shadow-lg shadow-primary/5' : 'border-tint'}`}
-                >
-                  <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-                    {i + 1} of {TOOLS.length}{t.ours ? ' · We make this one' : ''}
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl tracking-tight text-slate-900 sm:text-3xl">{t.name}</h2>
-                  <p className="mt-1 text-slate-600">{t.bestFor}</p>
-                  <p className="mt-4 text-lg text-slate-700">{t.summary}</p>
-                  <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <List title="Where it is strong" items={t.strengths} dot="bg-primary" />
-                    <List title="Watch out for" items={t.watchOut} dot="bg-slate-400" />
-                  </div>
-                  <p className="mt-6 text-sm text-slate-500">
-                    {t.ours ? 'From our own pricing page' : `From ${t.name.split(' (')[0]}'s own site`}, read {t.checked}:{' '}
-                    {t.sources.map((s, j) => (
-                      <React.Fragment key={s.href}>
-                        {j > 0 ? ', ' : ''}
-                        <a href={s.href} rel={t.ours ? undefined : 'nofollow noopener'} target="_blank" className="underline hover:text-primary">
-                          {s.label}
-                        </a>
-                      </React.Fragment>
-                    ))}
-                    .
-                    {t.compare ? (
-                      <>
-                        {' '}
-                        <a href={t.compare} className="font-semibold text-primary hover:underline">
-                          Halliard vs {t.name.split(' (')[0]}, line by line
-                        </a>
-                      </>
-                    ) : null}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        <section className="py-20 sm:py-28">
-          <Container className="max-w-5xl">
-            <SectionHeading eyebrow="How to choose" title="Start with what slows your team down" />
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {CHOOSE.map(c => (
-                <div key={c.title} className="rounded-2xl border border-tint bg-white p-6 sm:p-8">
-                  <h3 className="font-display text-xl tracking-tight text-slate-900">{c.title}</h3>
-                  <p className="mt-3 text-slate-700">{c.body}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-10 flex justify-center">
-              <Button href={href} color="blue" className="px-6 py-3 text-base" onClick={() => track('choose')}>
-                Try Halliard on a brief
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-              </Button>
-            </div>
-          </Container>
-        </section>
-
-        <section className="py-20 sm:py-28" style={SOFT_BAND}>
-          <Container className="max-w-6xl">
-            <SectionHeading eyebrow="Questions" title="Choosing media planning software" />
-            <Faq items={FAQ} />
-          </Container>
-        </section>
-
-        <ClosingCta
-          title="Try it on a brief you already have."
-          subtitle="See the plan before you decide."
-          cta="Start planning free"
-          href={href}
-          onClick={() => track('closing')}
-        />
-      </main>
-    </>
-  )
-}
-
-function List({ title, items, dot }: { title: string; items: string[]; dot: string }) {
-  return (
-    <div>
-      <h3 className="font-semibold text-slate-900">{title}</h3>
-      <ul className="mt-3 space-y-2 text-slate-700">
-        {items.map(item => (
-          <li key={item} className="flex gap-3">
-            <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} aria-hidden />
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <RoundupPage
+      data={{
+        slug: 'media-planning-software-for-independent-agencies',
+        title: 'Best Media Planning Software for Independent Agencies (2026)',
+        description:
+          'Six media planning tools compared for independent agencies: what each does, who it is built for, what it costs, and where it falls short. Sourced from each vendor.',
+        updated: 'December 2026',
+        heading: (
+          <>
+            The best media planning software for <Accent>independent agencies.</Accent>
+          </>
+        ),
+        intro:
+          'Six tools, what each one is built for, what it costs and where it falls short. We make one of them, Halliard. Everything said about the others comes from their own sites, linked under each entry.',
+        columns: ['Starts at', 'Reach and frequency', 'Buys media'],
+        tools: TOOLS,
+        chooseTitle: 'Start with what slows your team down',
+        choose: CHOOSE,
+        faqTitle: 'Choosing media planning software',
+        faq: FAQ,
+        cta: 'Start planning free',
+      }}
+    />
   )
 }
 

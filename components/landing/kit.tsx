@@ -185,6 +185,9 @@ const NAV: { label: string; href?: string; items?: { href: string; label: string
     label: 'Compare',
     items: [
       { href: '/best/media-planning-software-for-independent-agencies', label: 'Best planning software for agencies' },
+      { href: '/best/reach-and-frequency-planning-tools', label: 'Best reach and frequency tools' },
+      { href: '/best/media-buying-platforms-for-small-agencies', label: 'Best media buying platforms' },
+      { href: '/best/streaming-tv-advertising-platforms-for-small-business', label: 'Best streaming TV ad platforms' },
       { href: '/compare/mai', label: 'Halliard vs MAI' },
       { href: '/compare/bionic', label: 'Halliard vs Bionic' },
       { href: '/compare/camphouse', label: 'Halliard vs Camphouse' },
