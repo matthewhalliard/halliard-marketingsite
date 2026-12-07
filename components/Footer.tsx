@@ -45,6 +45,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: '/guide/media-planning-guide', label: 'Media planning guide' },
       { href: '/media-planning-templates', label: 'Media plan templates' },
+      { href: '/best/media-planning-software-for-independent-agencies', label: 'Best media planning software' },
       { href: '/manifesto/the-independents-agent', label: 'Manifesto' },
       { href: '/compare/bionic', label: 'Halliard vs Bionic' },
       { href: '/compare/camphouse', label: 'Halliard vs Camphouse' },

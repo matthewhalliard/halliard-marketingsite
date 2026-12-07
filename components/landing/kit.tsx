@@ -184,6 +184,7 @@ const NAV: { label: string; href?: string; items?: { href: string; label: string
   {
     label: 'Compare',
     items: [
+      { href: '/best/media-planning-software-for-independent-agencies', label: 'Best planning software for agencies' },
       { href: '/compare/mai', label: 'Halliard vs MAI' },
       { href: '/compare/bionic', label: 'Halliard vs Bionic' },
       { href: '/compare/camphouse', label: 'Halliard vs Camphouse' },
