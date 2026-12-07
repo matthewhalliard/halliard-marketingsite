@@ -37,6 +37,7 @@ export const SITEMAP_PATHS = [
   '/incrementality-testing',
   '/guide/media-planning-guide',
   '/media-planning-templates',
+  '/best/media-planning-software-for-independent-agencies',
   '/manifesto/the-independents-agent',
   '/docs/chatgpt-claude',
   '/support',
