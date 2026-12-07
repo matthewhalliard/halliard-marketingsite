@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.halliardmedia/halliard",
+  "title": "Halliard",
+  "description": "Plan paid media from a brief with reach and frequency modelled, and check live Meta and Google ads.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.halliardmedia.com/docs/chatgpt-claude",
+  "icons": [
+    {
+      "src": "https://www.halliardmedia.com/halliard-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://client.halliardmedia.com/mcp"
+    }
+  ]
+}
