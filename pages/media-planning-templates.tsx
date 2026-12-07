@@ -139,7 +139,7 @@ export default function MediaPlanningTemplatesPage() {
     <>
       <Head>
         <title>Free Media Plan Template (Excel) with Example | Halliard</title>
-        <link rel="canonical" href="https://www.halliardmedia.com/media-planning-templates" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/media-planning-templates" />
         <meta
           name="description"
           content="A free media plan template for paid media, in Excel: plan, budget and flowchart tabs, filled in with an example. Download it, or have Halliard draft the plan."

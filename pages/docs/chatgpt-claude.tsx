@@ -121,7 +121,7 @@ function DocsPage() {
       <Head>
         <title>Halliard in Claude — Halliard</title>
         <meta name="description" content="Connect Halliard to Claude to plan paid media from a brief, read live Meta and Google campaigns, and propose changes for the Halliard team to approve." />
-        <link rel="canonical" href="https://www.halliardmedia.com/docs/chatgpt-claude" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/docs/chatgpt-claude" />
       </Head>
       <LandingHeader href={SIGN_UP_URL} cta="Get started" />
       <main>

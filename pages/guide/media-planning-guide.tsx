@@ -75,7 +75,7 @@ export default function MediaPlanningGuide() {
     <>
       <Head>
         <title>Media Planning Guide: How to Create a Media Plan | Halliard</title>
-        <link rel="canonical" href="https://www.halliardmedia.com/guide/media-planning-guide" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/guide/media-planning-guide" />
         <meta
           name="description"
           content="What media planning is and how to create a media plan, step by step: objectives, audience research, channels, frequency, flighting and measurement."

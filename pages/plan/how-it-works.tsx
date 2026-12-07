@@ -84,7 +84,7 @@ export function HowItWorksLanding({ path }: { path: '/how-it-works' | '/plan/how
     <>
       <Head>
         <title>How to Create a Media Plan in Minutes | Halliard</title>
-        <link rel="canonical" href="https://www.halliardmedia.com/how-it-works" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/how-it-works" />
         <meta
           name="description"
           content="Create a media plan from one brief: audiences sized to the ZIP, each budget checked against the job, and reach and frequency modelled before you spend."

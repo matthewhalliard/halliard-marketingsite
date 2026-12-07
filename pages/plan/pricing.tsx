@@ -206,7 +206,7 @@ export function PricingLanding({ path }: { path: '/pricing' | '/plan/pricing' })
     <>
       <Head>
         <title>Halliard Pricing: Plan Free, Pay When a Campaign Runs</title>
-        <link rel="canonical" href="https://www.halliardmedia.com/pricing" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/pricing" />
         <meta
           name="description"
           content="Brands: Google and Meta ads run for you from $149 a month, never a cut of spend. Agencies: planning free on your own, or $13,000 a year; buying a fee per campaign."

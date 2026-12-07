@@ -69,7 +69,7 @@ export default function MMMPage() {
           name="description"
           content="Marketing mix modeling for agencies and their clients: a causal model for $25,000 in 3–4 weeks, where traditional MMM often costs $100K or more."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/mmm" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/mmm" />
         <meta property="og:title" content="Marketing Mix Modeling for Agencies, $25K in 3–4 Weeks | Halliard" />
         <meta property="og:description" content="Not correlation, causation. A causal mix model for $25,000, delivered in 3–4 weeks." />
         <meta property="og:type" content="website" />

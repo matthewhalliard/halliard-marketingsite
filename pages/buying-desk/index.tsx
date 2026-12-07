@@ -223,7 +223,7 @@ export default function BuyingDeskPage() {
           name="description"
           content="Send the brief and get a costed media plan back within 24 hours, free. Approve it line by line and we build it, launch it and keep it pacing."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/buying-desk" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/buying-desk" />
         <meta property="og:title" content="Media Buying Services for Agencies, Without the Hire | Halliard" />
         <meta
           property="og:description"

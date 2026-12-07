@@ -89,7 +89,7 @@ export default function FacebookAdsForSmallBusinessPage() {
           name="description"
           content="Facebook and Instagram ads for small business, planned and run for you for a flat fee from $149 a month. You approve the plan; every change has a receipt."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/facebook-ads-for-small-business" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/facebook-ads-for-small-business" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/facebook-ads-for-small-business" />
         <meta property="og:title" content="Facebook and Instagram Ads for Small Business, Run for You | Halliard" />

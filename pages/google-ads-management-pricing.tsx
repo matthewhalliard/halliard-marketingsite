@@ -64,7 +64,7 @@ export default function GoogleAdsManagementPricingPage() {
           name="description"
           content="Google Ads management pricing with one flat monthly fee: $149 up to $2,000 of ad spend, never a percentage of your budget. No setup fee, cancel any time. Start with a free audit."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/google-ads-management-pricing" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/google-ads-management-pricing" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/google-ads-management-pricing" />
         <meta property="og:title" content="Google Ads Management Pricing: Flat Fee From $149 a Month | Halliard" />

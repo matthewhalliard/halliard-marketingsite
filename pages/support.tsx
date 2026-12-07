@@ -93,7 +93,7 @@ function SupportPage() {
       <Head>
         <title>Support — Halliard</title>
         <meta name="description" content="Get help with Halliard, disconnect it from ChatGPT or Claude, or report a security or privacy problem." />
-        <link rel="canonical" href="https://www.halliardmedia.com/support" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/support" />
       </Head>
       <LandingHeader href={SIGN_UP_URL} cta="Get started" />
       <main>

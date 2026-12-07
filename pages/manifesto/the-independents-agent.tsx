@@ -78,6 +78,7 @@ function ManifestoPage() {
         />
         <meta name="robots" content="index,follow" />
         <link
+          key="canonical"
           rel="canonical"
           href="https://www.halliardmedia.com/manifesto/the-independents-agent"
         />

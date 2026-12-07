@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { useRouter } from "next/router";
 import { ReactNode } from "react";
 import SiteHeader from "./SiteHeader";
 import Footer from "./Footer";
@@ -13,11 +14,51 @@ interface Props {
   fullWidth?: boolean;
 }
 
+const SITE_URL = "https://www.halliardmedia.com";
+
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Halliard",
+      alternateName: "Halliard Media",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/halliard-logo.png`,
+      description:
+        "Halliard plans, buys and measures media for agencies and in-house teams: a media plan from a brief with reach and frequency modelled.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Halliard",
+      alternateName: "Halliard Media",
+      url: `${SITE_URL}/`,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
+
 export default function Layout({ title = "Halliard | Ultrafast Media Planning Tool", description = "Halliard plans, buys and measures media for agencies and in-house teams: a plan from your brief with reach and frequency modelled, free to start.", children, hideNavbar = false, fullWidth = false }: Props) {
+  const { asPath } = useRouter();
+  // Default canonical: the page's own path with any query string or hash
+  // removed, so ad and referral URLs (?utm_source=...) fold into one page in
+  // Google. A page that sets its own canonical uses the same key and wins.
+  const path = asPath.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  const canonical = `${SITE_URL}${path}`;
   return (
     <>
       <Head>
         <title>{title}</title>
+        <link key="canonical" rel="canonical" href={canonical} />
+        {/* Who Halliard is, so Google can tell this site apart from other
+            companies named Halliard and show "Halliard" as the site name. */}
+        <script
+          key="ld-organization"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
+        />
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />

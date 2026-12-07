@@ -101,7 +101,7 @@ export default function IncrementalityTestingPage() {
           name="description"
           content="Incrementality testing with geo-lift experiments: prove what billboards, podcasts and streaming TV add, using test and control markets, not attribution."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/incrementality-testing" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/incrementality-testing" />
         <meta property="og:title" content="Incrementality Testing and Geo-Lift for Agencies | Halliard" />
         <meta property="og:description" content="Geo-lift tests that show causal impact, not correlation, including for OOH, podcasts and streaming TV." />
         <meta property="og:type" content="website" />

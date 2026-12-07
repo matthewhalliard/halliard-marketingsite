@@ -85,7 +85,7 @@ export default function MediaPlanningSoftwarePage() {
           name="description"
           content="Media planning software that plans every channel in one table, models reach and frequency as you edit, flights it week by week and exports to Excel. Free to start."
         />
-        <link rel="canonical" href="https://www.halliardmedia.com/media-planning-software" />
+        <link key="canonical" rel="canonical" href="https://www.halliardmedia.com/media-planning-software" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.halliardmedia.com/media-planning-software" />
         <meta property="og:title" content="Media Planning Software for Agencies, Free to Start | Halliard" />
