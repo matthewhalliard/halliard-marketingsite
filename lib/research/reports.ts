@@ -1,11 +1,12 @@
 import type { ResearchChart, ResearchReport } from './types'
 import { SAMPLE_REPORT } from './sample-report'
+import { TV_VIEWING_REPORT } from './tv-viewing'
 
 // Every published Halliard Panel report, newest first. A report goes here only
 // with real, weighted numbers from Sounding, checked against the export. Its
 // page, its shareable chart images and its sitemap entry all follow from this
 // list. Empty until the first report is ready.
-export const REPORTS: ResearchReport[] = []
+export const REPORTS: ResearchReport[] = [TV_VIEWING_REPORT]
 
 export const SITE_URL = 'https://www.halliardmedia.com'
 export const RESEARCH_PATH = '/resources/research'
