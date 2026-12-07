@@ -27,6 +27,8 @@ export const SITEMAP_PATHS = [
   '/plan/import-audience',
   '/compare/bionic',
   '/compare/camphouse',
+  '/compare/guideline-mediatools',
+  '/compare/mediaocean',
   '/compare/nielsen-media-impact',
   '/solutions/independent-agencies',
   '/solutions/in-house',

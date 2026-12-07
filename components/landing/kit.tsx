@@ -187,6 +187,8 @@ const NAV: { label: string; href?: string; items?: { href: string; label: string
       { href: '/compare/mai', label: 'Halliard vs MAI' },
       { href: '/compare/bionic', label: 'Halliard vs Bionic' },
       { href: '/compare/camphouse', label: 'Halliard vs Camphouse' },
+      { href: '/compare/guideline-mediatools', label: 'Halliard vs Guideline MediaTools' },
+      { href: '/compare/mediaocean', label: 'Halliard vs Mediaocean' },
       { href: '/compare/nielsen-media-impact', label: 'Reach planning alternative' },
     ],
   },
