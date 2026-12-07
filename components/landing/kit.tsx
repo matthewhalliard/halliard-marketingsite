@@ -43,7 +43,16 @@ const TRACK_KEY = 'halliard_track'
  */
 export type Track = 'brand' | 'planning' | 'agency' | 'inhouse'
 
-const BRAND_PAGES = ['/', '/audit', '/compare/mai', '/streaming-tv-advertising']
+// The paid-search pages that sell running someone's ads for them, too: a
+// visitor from a "run my ads" ad wants Halliard to run them, not a planning tool.
+const BRAND_PAGES = [
+  '/',
+  '/audit',
+  '/compare/mai',
+  '/streaming-tv-advertising',
+  '/facebook-ads-for-small-business',
+  '/google-ads-management-pricing',
+]
 const SHARED_PAGES = ['/pricing', '/demo', '/media-planning-templates', '/support']
 const SHARED_PREFIXES = ['/guide/', '/docs/']
 
