@@ -51,6 +51,7 @@ export const SITEMAP_PATHS = [
   '/docs/chatgpt-claude',
   '/support',
   '/privacy',
+  '/accessibility',
   '/terms',
 ]
 

@@ -70,6 +70,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/support', label: 'Support' },
       { href: '/terms', label: 'Terms' },
       { href: '/privacy', label: 'Privacy' },
+      { href: '/accessibility', label: 'Accessibility' },
     ],
   },
 ]
