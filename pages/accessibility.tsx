@@ -53,8 +53,8 @@ function Body() {
 
           <Section title="How we test">
             <ul className="list-disc pl-6 mt-3 space-y-2">
-              <li><strong>On every code change</strong>, an accessibility linter and automated axe-core checks run on the screens people use most, with their panels and dialogs open. A change that fails them can&rsquo;t ship.</li>
-              <li><strong>In a real browser</strong>, we scan the app with real data for every WCAG 2.1 A and AA rule, including colour contrast as rendered, and check it with a keyboard alone, at 320 pixels wide, at 200% zoom, and with increased text spacing. The last full pass was on {UPDATED}.</li>
+              <li><strong>On every code change</strong>, an accessibility linter and automated axe-core checks run on the screens people use most, with their panels and dialogs open. A change that breaks them fails our automated checks.</li>
+              <li><strong>In a real browser</strong>, we scan the app with real data for every WCAG 2.1 A and AA rule, including colour contrast as rendered, and check it with a keyboard alone, at 320 pixels wide, at 200% zoom, and with increased text spacing. The most recent pass was on {UPDATED}.</li>
               <li><strong>With screen readers.</strong> We are testing with VoiceOver (macOS) and NVDA (Windows) in December 2026 and January 2027, and will update this page and our report with the results.</li>
             </ul>
           </Section>
@@ -66,7 +66,7 @@ function Body() {
               <li>The media plan table has no accessible name yet, and its column headings can be cut off when text spacing is increased. Planned by December 18, 2026.</li>
               <li>Audio and video ads you upload can carry captions and a transcript, but only if you add them. An audio-description track can&rsquo;t be attached.</li>
               <li>Not every form ties its error message to the field yet. Planned by January 8, 2027.</li>
-              <li>Sign-in and sign-up are provided by our authentication partner, Clerk. We&rsquo;re checking them with a screen reader and have asked Clerk for its own accessibility report.</li>
+              <li>Sign-in and sign-up are provided by our authentication partner, Clerk. They are part of our screen-reader testing, and we are requesting Clerk&rsquo;s own accessibility report.</li>
             </ul>
           </Section>
 
